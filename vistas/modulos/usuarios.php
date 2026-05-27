@@ -1,389 +1,332 @@
- <!-- Content Wrapper. Contains page content -->
- <div class="content-wrapper">
-     <!-- Content Header (Page header) -->
-     <section class="content-header">
-         <h1>
-             administrar usuarios
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <h1>
+            Administrar Usuarios
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="#"><i class="fa fa-dashboard"></i> Inicio</a></li>
+            <li class="active">Administrar Usuarios</li>
+        </ol>
+    </section>
 
-         </h1>
-         <ol class="breadcrumb">
-             <li><a href="#"><i class="fa fa-dashboard"></i> inicio</a></li>
+    <!-- Main content -->
+    <section class="content">
 
-             <li class="active">administrar usuarios</li>
-         </ol>
-     </section>
+        <!-- Default box -->
+        <div class="box">
+            <div class="box-header with-border">
 
-     <!-- Main content -->
-     <section class="content">
-
-         <!-- Default box -->
-         <div class="box">
-             <div class="box-header with-border">
-
-
-                 <button type="button" class="btn btn-primary" data-toggle="modal"
-                     data-target="#modalAgregarUsuario">
-                     agregar usuario</button>
-
-             </div>
-             <div class="box-body">
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modalAgregarUsuario"
+                    title="Collapse">
+                    Agregar Usuario
+                </button>
 
 
-                 <table class="table table-bordered table-striped dt-responsive tablas" width="100%">
 
+            </div>
+            <div class="box-body">
 
-                     <thead>
+                <table class="table table-bordered table-striped dt-responsive tablas" width="100%">
 
-                         <tr>
+                    <thead>
+                        <tr>
+                            <th># </th>
+                            <th>Nombre </th>
+                            <th>Usuario </th>
+                            <th>Foto </th>
+                            <th>Perfil </th>
+                            <th>Estado </th>
+                            <th>Acciones </th>
+                        </tr>
 
-                             <th># </th>
-                             <th>nombre </th>
-                             <th>usuario </th>
-                             <th>foto </th>
-                             <th>perfil </th>
-                             <th>estado </th>
-                             <th>acciones </th>
+                    </thead>
 
-                         </tr>
+                    <tbody>
 
-                     </thead>
+                        <?php
 
-                     <?php
-                     $item = null;
-                     $valor = null;
-
+                        $item = null;
+                        $valor = null;
 
                         $usuarios = ControladorUsuarios::ctrMostrarUsuarios($item, $valor);
 
-                        foreach ($usuarios  as $key => $value) {
- 
+                        foreach ($usuarios as $key => $value) {
                             echo '
-                
-                 <tr>
+                        <tr>
+                            <td>' . $value["id"] . '</td>
+                            <td>' . $value["nombre"] . '</td>
+                            <td>' . $value["usuario"] . '</td>
+                            <td><img src="' . $value["foto"] . '" width="40px"></td>
+                            <td>' . $value["perfil"] . '</td>
+                            <td><button class="btn btn-success btn-xs">Activado</button></td>
+                            <td>
+                                <div class="btn-group">
 
-                             <td>' . $value["id"] . '</td>
-                             <td>' . $value["nombre"] . '</td>
-                             <td>' . $value["usuario"] . '</td>
-                             <td><img src="' . $value["foto"] . '" width="40px"></td>
-                             <td>' . $value["perfil"] . '</td>
-                             <td><button class="btn btn-success btn-xs">activado</button></td>
-                             <td>
+                                    <button class="btn-primary btnEditarUsuario" idUsuario="' . $value["id"] . '" data-toggle="modal" data-target="#modalEditarUsuario">
+                                        <i class="fa fa-pencil"></i>
+                                    </button>
 
-                                 <div class="btn-group">
+                                    <button class="btn-danger btnEliminarUsuario" idUsuario="' . $value["id"] . '" fotoUsuario="' . $value["foto"] . '" usuario="' . $value["usuario"] . '">
+                                        <i class="fa fa-times"></i>
+                                    </button>
 
-                                     <button class="btn btn-primary btnEsitarUsuario" idUsuario="' . $value["id"] . '" data-toggle="modal" data-target="#modalEditarUsuario">
-
-                                         <i class="fa fa-pencil"></i>
-
-                                     </button> 
-
-
-                                     <button class="btn btn-danger btnEliminarUsuario" idUsuario="' . $value["id"] . '" 
-                                     fotoUsuario="' . $value["foto"] . '" usuario="' . $value["usuario"] . '">
-
-                                         <i class="fa fa-times"></i>
-
-                                     </button>
+                                </div>
+                            </td>
 
 
-
-
-                                 </div>
-
-                             </td>
-
-                         </tr>
-
-                ';
-                            # code...
+                        </tr>
+                        ';
                         }
-
-
                         ?>
 
-                     <tbody>
 
+                    </tbody>
 
+                </table>
 
-                     </tbody>
+            </div>
 
 
-                 </table>
+        </div>
+        <!-- /.box -->
 
+    </section>
+    <!-- /.content -->
+</div>
 
-             </div>
+<!--Modal agregar usuario -->
+<div id="modalAgregarUsuario" class="modal fade" role="dialog">
 
-         </div>
+    <div class="modal-dialog">
 
-     </section>
- </div>
+        <div class="modal-content">
 
+            <form role="form" method="post" enctype="multipart/form-data">
 
- <!-------------------------
- Modal Agregar Usuario
--------------------------->
+                <!--CABEZA DEL MODAL -->
 
- <div id="modalAgregarUsuario" class="modal fade" role="dialog">
+                <div class="modal-header" style="background:#3c8dbc; color:white">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4>Agregar Usuario</h4>
 
-     <div class="modal-dialog">
+                </div>
 
-         <div class="modal-content">
+                <!--CUERPO DEL MODAL -->
+                <div class="modal-body">
+                    <div class="box-body">
+                        <!--ENTRADA NOMBRE -->
+                        <div class="form-group">
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                                <input type="text" class="form-control input-lg" name="nuevoNombre"
+                                    placeholder="Ingresar nombre" required>
+                            </div>
 
-             <form role="form" method="post" enctype="multipart/form-data">
+                        </div>
 
+                        <!--ENTRADA USUARIO-->
+                        <div class="form-group">
 
-                 <!-------------------------
-                    Cabeza del Modal
-                 -------------------------->
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="fa fa-key"></i></span>
+                                <input type="text" class="form-control input-lg" name="nuevoUsuario"
+                                    placeholder="Ingresar Usuario" id="nuevoUsuario" required>
+                            </div>
 
+                        </div>
 
-                 <div class="modal-header" style="background:#3c8dbc; color:white">
 
-                     <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <!--ENTRADA CONTRASEÑA-->
 
-                     <h4 class="modal-tittle">Agregar Usuario</h4>
+                        <div class="form-group">
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="fa fa-lock"></i></span>
+                                <input type="password" class="form-control input-lg" name="nuevoPassword"
+                                    placeholder="Ingresar Contraseña" required>
 
-                 </div>
+                            </div>
 
+                        </div>
 
-                 <!-------------------------
-                    Cuerpo del Modal
-                -------------------------->
+                        <!--ENTRADA PARA PERFIL -->
+                        <div class="form-group">
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="fa fa-users"></i></span>
+                                <select class="form-control input-lg" name="nuevoPerfil">
+                                    <option value="">Seleccionar Perfil</option>
+                                    <option value="Administrador">Administrador</option>
+                                    <option value="Especial">Especial</option>
+                                    <option value="Vendedor">Vendedor</option>
+                                </select>
 
-                 <div class="modal-body">
-                     <div class="box-body">
+                            </div>
+                        </div>
 
-                         <!---Entrada para el nombre--->
+                        <!--ENTRADA FOTO-->
+                        <div class="form-group">
+                            <div class="panel">SUBIR FOTO</div>
+                            <input type="file" class="nuevaFoto" name="nuevaFoto">
+                            <p class="help-block">Peso maximo de la foto 2MB</p>
+                            <img src="vistas/img/usuarios/default/anonymous.png" class="img-thumbnail previsualizar"
+                                width="200px" height="200px ">
+                        </div>
 
-                         <div class="form-group">
 
-                             <div class="input-group">
+                    </div>
+                </div>
 
-                                 <span class="input-group-addon">
+                <!--PIE MODAL-->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Salir</button>
+                    <button type="submit" class="btn btn-primary">Guardar usuario</button>
+                </div>
 
-                                     <i class="fa fa-user"></i>
 
-                                 </span>
+                <?php
 
-                                 <input type="text" class="form-control input-lg" name="nuevoNombre"
-                                     placeholder="Ingresar Nombre" required>
+                $crearUsuario = new ControladorUsuarios();
+                $crearUsuario->ctrCrearUsuario();
+                ?>
 
 
+            </form>
+        </div>
+    </div>
+</div>
 
-                             </div>
-                         </div>
 
-                         <!---Entrada para el usuario--->
+<!--MODAL EDITAR USUARIO-->
 
-                         <div class="form-group">
+<div id="modalEditarUsuario" class="modal fade" role="dialog">
 
-                             <div class="input-group">
+    <div class="modal-dialog">
 
-                                 <span class="input-group-addon">
+        <div class="modal-content">
 
-                                     <i class="fa fa-key"></i>
+            <form role="form" method="post" enctype="multipart/form-data">
 
-                                 </span>
+                <!--CABEZA DEL MODAL-->
+                <div class="modal-header" style="background:#3c8dbc; color:white">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-tittle">Editar Usuario</h4>
 
-                                 <input type="text" class="form-control input-lg" name="nuevoUsuario"
-                                     placeholder="Ingresar Usuario" id="nuevoUsuario" required>
+                </div>
 
+                <!--CUERPO DEL MODAL-->
 
+                <div class="modal-body">
 
-                             </div>
-                         </div>
+                    <div class="box-body">
 
-                         <!---Entrada para la contraseña--->
+                        <!--ENTRADA PARA EL NOMBRE-->
+                        <div class="form-group">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-user"></i> </span>
 
-                         <div class="form-group">
+                                <input type="text" class="form-control input-lg" id="editarNombre" name="editarNombre" value="" required>
 
-                             <div class="input-group">
+                            </div>
 
-                                 <span class="input-group-addon">
 
-                                     <i class="fa fa-lock"></i>
+                        </div>
 
-                                 </span>
 
-                                 <input type="text" class="form-control input-lg" name="nuevoPassword"
-                                     placeholder="Ingresar Contraseña" required>
+                        <!--ENTRADA PARA EL USUARIO-->
+                        <div class="form-group">
 
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-key"></i> </span>
 
 
-                             </div>
-                         </div>
+                                <input type="text" class="form-control input-lg" id="editarUsuario" name="editarUsuario" value="" readonly>
 
-                         <!---Entrada para sleccionar su perfil--->
+                            </div>
 
-                         <div class="form-group">
+                        </div>
 
-                             <div class="input-group">
 
-                                 <span class="input-group-addon">
+                        <!--ENTRADA PARA LA CONTRASEÑA-->
 
-                                     <i class="fa fa-users"></i>
+                        <div class="form-group">
 
-                                 </span>
+                            <div class="input-group">
 
-                                 <select class="form-control input-lg" name="nuevoPerfil">
+                                <span class="input-group-addon"> <i class="fa fa-lock"></i> </span>
 
-                                     <option value="">Sleccionar perfil</option>
-                                     <option value="Administrador">Administrador</option>
-                                     <option value="Especial">Especial</option>
-                                     <option value="Vendedor">Vendedor</option>
+                                <input type="password" class="form-control input-lg" name="editarPassword" placeholder="Escriba la nueva contraseña">
 
-                                 </select>
+                                <input type="hidden" id="passwordActual" name="passwordActual">
 
+                            </div>
+                        </div>
 
 
-                             </div>
-                         </div>
+                        <!--ENTRADA PARA SELECCIONAR PERFIL-->
 
-                         <!---Entrada para subir foto--->
+                        <div class="form-group">
 
-                         <div class="for,-gorup">
+                            <div class="input-group">
 
-                             <div class="panel">Subir Foto</div>
+                                <span class="input-group-addon"> <i class="fa fa-users"></i> </span>
 
-                             <input type="file" class="nuevaFoto" name="nuevaFoto">
+                                <select class="form-control input-lg" name="editarPerfil">
 
-                             <p class="help-block">Peso maximo de la foto 2MB</p>
+                                    <option value="" id="editarPerfil"></option>
 
-                             <img src="vistas/img/usuarios/default/anonymous.png" class="img-thumbnail previsualizar"
-                                 width="200px" height="200px">
+                                    <option value="Administrador">Administrador</option>
 
-                         </div>
+                                    <option value="Especial">Especial</option>
 
-                     </div>
-                 </div>
+                                    <option value="Vendedor">Vendedor</option>
 
-                 <!---Pie del modal--->
+                                </select>
 
-                 <div class="modal-footer">
+                            </div>
+                        </div>
 
-                     <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Salir</button>
-                     <button type="submit" class="btn btn-primary">Guardar Usuario</button>
+                        <!--ENTRADA PARA SUBIR FOTO-->
 
-                 </div>
+                        <div class="form-group">
+                            <div class="panel">SUBIR FOTO</div>
+                            <input type="file" class="nuevaFoto" name="editarFoto">
 
-                 <?php
+                            <p class="help-block">Peso maximo de la foto 2MB</p>
 
-                    $crearUsuario = new ControladorUsuarios();
-                    $crearUsuario->ctrCrearUsuario();
+                            <img src="vistas/img/usuarios/default/anonymous.png" 
+                                class="img-thumbnail previsualizarEditar" width="100px">
 
-                    ?>
+                        </div>
 
+                    </div>
+                </div>
 
+                <!--PIE DEL MODAL-->
 
+                <div class="modal-footer">
 
-             </form>
+                    <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Salir</button>
 
-         </div>
-     </div>
- </div>
+                    <button type="submit" class="btn btn-primary">Modificar Usuario</button>
 
- <!-------------------------
- Modal Editar Usuario
--------------------------->
+                </div>
+            </form>
 
- <div id="modalEditarUsuario" class="modal fade" role="dialog">
+            <?php 
 
-     <div class="modal-dialog">
+            $editarUsuario = new ControladorUsuarios();
+            $editarUsuario -> ctrEditarUsuario();
+             ?>
 
-         <div class="modal-content">
 
-             <form role="form" method="post" enctype="multipart/form-data">
 
-                 <!-------------------------
-                    Cabeza del Modal
-                 -------------------------->
+        </div>
+    </div>
+</div>
 
 
-                 <div class="modal-header" style="background:#3c8dbc; color:white">
-                     <button type="button" class="close" data-dismiss="modal">&times;</button>
-                     <h4 class="modal-tittle">Editar Usuario</h4>
-                 </div>
+<?php 
 
-
-                 <!-------------------------
-                    Cuerpo del Modal
-                -------------------------->
-                 <div class="modal-body">
-                     <div class="box-body">
-
-                         <!---Entrada para el nombre--->
-
-                         <div class="form-group">
-
-                             <div class="input-group">
-
-                                 <span class="input-group-addon"><i class="fa fa-user "></i></span>
-                                 <input type="text" class="form-control input-lg" id="editarNombre"
-                                     name="editarNombre" value="" required>
-                             </div>
-                         </div>
-
-                         <!---Entrada para el usuario--->
-                         <div class="form-group">
-
-                             <div class="input-group">
-
-                                 <span class="input-group-addon"><i class="fa fa-key "></i></span>
-                                 <input type="text" class="form-control input-lg" id="editarUsuario"
-                                     name="editarUsuario" value="" readonly>
-                             </div>
-                         </div>
-
-                         <!---Entrada para la contraseña--->
-                         <div class="form-group">
-
-                             <div class="input-group">
-
-                                 <span class="input-group-addon"><i class="fa fa-lock "></i></span>
-                                 <input type="text" class="form-control input-lg" name="editarPassword"
-                                     placeholder="Escriba la nueva contraseña">
-                                 <input type="hidden" id="passwordActual" name="passwordActual">
-                             </div>
-                         </div>
-
-                         <!---Entrada para sleccionar su perfil--->
-                         <div class="form-group">
-
-                             <div class="input-group">
-
-                                 <span class="input-group-addon"><i class="fa fa-users "></i></span>
-                                 <select class="form-control input-lg" name="editarPerfil">
-                                     <option value="" id="editarPerfil"></option>
-                                     <option value="Administrador">Administrador</option>
-                                     <option value="Especial">Especial</option>
-                                     <option value="Vendedor">Vendedor</option>
-                                 </select>
-                             </div>
-                         </div>
-
-                         <!---Entrada para subir foto--->
-                         <div class="form-group">
-
-                             <div class="panel">Subir Foto</div>
-
-                             <input type="file" class="nuevaFoto" name="editarFoto">
-
-                             <p class="help-block">Peso maximo de la foto 2MB</p>
-                             <img src="vistas/img/usuarios/default/anonymous.png"
-                                 class="img-thumbnail previsualizar" width="100px">
-                             <input type="hidden" name="fotoActual" id="fotoActual">
-                         </div>
-                     </div>
-                 </div>
-
-                 <!---Pie del modal--->
-                 <div class="modal-footer">
-
-                     <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Salir</button>
-                     <button type="submit" class="btn btn-primary">Modificar Usuario</button>
-                 </div>
-
-             </form>
-         </div>
-     </div>
- </div>
+            $eliminarUsuario = new ControladorUsuarios();
+            $eliminarUsuario -> ctrBorrarUsuario();
+             ?>
